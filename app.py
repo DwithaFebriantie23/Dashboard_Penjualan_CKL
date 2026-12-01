@@ -132,8 +132,8 @@ DATA_PENGUJIAN = pd.DataFrame({
     "Aturan Asosiasi": [86, 20, 2, 0, 0],
 })
 
-DATA_KANDIDAT = pd.DataFrame({
-    "Kandidat Paket": [
+DATA_REKOMENDASI = pd.DataFrame({
+    "Rekomendasi Paket": [
         "100x3x780 + 100x3x1100 + 100x3x1130",
         "80x80x5x520 + 80x80x5x800",
         "100x100x8x200 + 100x100x8x250",
@@ -468,8 +468,8 @@ elif menu == "🔍 Hasil Apriori":
 
   st.title("🔍 Hasil Penelitian Apriori")
 
-  tab_hasil, tab_kandidat, tab_pengujian = st.tabs(
-      ["📊 Parameter & Pola", "📦 Kandidat Paket", "⚙️ Evaluasi Pengujian"]
+  tab_hasil, tab_rekomendasi, tab_pengujian = st.tabs(
+      ["📊 Parameter & Pola", "📦 Rekomendasi Paket", "⚙️ Evaluasi Pengujian"]
   )
 
   # -----------------------------------------------------
@@ -536,33 +536,33 @@ elif menu == "🔍 Hasil Apriori":
             """)
 
   # -----------------------------------------------------
-  # TAB 2: KANDIDAT PAKET PENJUALAN
+  # TAB 2: REKOMENDASI PAKET PENJUALAN
   # -----------------------------------------------------
 
-  with tab_kandidat:
+  with tab_rekomendasi:
 
-    st.subheader("5 Kombinasi Kandidat Paket Penjualan")
+    st.subheader("5 Kombinasi Rekomendasi Paket Penjualan")
 
-    st.dataframe(DATA_KANDIDAT, use_container_width=True, hide_index=True)
+    st.dataframe(DATA_REKOMENDASI, use_container_width=True, hide_index=True)
 
     st.divider()
 
-    st.subheader("Visualisasi Jumlah Transaksi per Kandidat")
+    st.subheader("Visualisasi Jumlah Transaksi per Rekomendasi")
 
     fig, ax = plt.subplots(figsize=(10, 4))
     ax.barh(
-        DATA_KANDIDAT["Kandidat Paket"].iloc[::-1],
-        DATA_KANDIDAT["Jumlah Transaksi"].iloc[::-1],
+        DATA_REKOMENDASI["Rekomendasi Paket"].iloc[::-1],
+        DATA_REKOMENDASI["Jumlah Transaksi"].iloc[::-1],
         color="#2ca02c",
     )
     ax.set_xlabel("Jumlah Transaksi")
-    ax.set_ylabel("Kandidat Paket")
+    ax.set_ylabel("Rekomendasi Paket")
     plt.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
 
     st.info(
-        "Kombinasi yang ditampilkan merupakan kandidat paket penjualan "
+        "Kombinasi yang ditampilkan merupakan rekomendasi paket penjualan "
         "berdasarkan pola pembelian pada data historis, bukan jaminan "
         "peningkatan penjualan."
     )
