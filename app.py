@@ -150,7 +150,7 @@ DATA_REKOMENDASI = pd.DataFrame({
     ],
     "Lift": [81.857143, 81.372781, 27.177866, 26.807018, 16.123377],
     "Jumlah Transaksi": [14, 12, 18, 12, 13],
-    "Jumlah Pelanggan": [2, 4, 1, 2, 1],
+    "Jumlah Pelanggan": [2, 3, 1, 2, 1],
 })
 
 DATA_FREQUENT = pd.DataFrame({
